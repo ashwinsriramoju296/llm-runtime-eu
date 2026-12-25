@@ -1,0 +1,17 @@
+# edge-infer-eu: CPU-only inference server wrapper. Builds the server target only.
+FROM ubuntu:24.04 AS build
+LABEL eu.brand="edge-infer-eu" eu.upstream="ggml-org/llama.cpp" eu.licence="MIT"
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY . /src
+RUN cmake -B build -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF && cmake --build build --target llama-server -j2
+
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=build /src/build/bin/llama-server /usr/local/bin/llama-server
+COPY LICENSE /opt/edge-infer-eu/LICENSE
+EXPOSE 8080
+ENTRYPOINT ["llama-server", "-m", "/models/model.gguf", "--host", "0.0.0.0", "--port", "8080"]

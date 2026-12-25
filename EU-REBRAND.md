@@ -1,11 +1,9 @@
-# edge-infer-eu
+# llm-runtime-eu
 
-EU rebrand of ggml-org/llama.cpp, LLM inference in C/C++.
+EU rebrand of [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp), an open source LLM inference engine in C/C++.
 
-- Upstream: https://github.com/ggml-org/llama.cpp
-- Licence: MIT. Permissive, so a closed rebrand is allowed. The upstream LICENSE
-  file stays and is not changed.
-- What we add: this note, a CPU-only server Dockerfile, the EU naming.
-- Why it matters to us: this is the serving path for our own small fine-tunes
-  (Track 11). A GGUF from a 1.7B model runs on a plain CPU box, so a client can
-  keep the model on their own hardware.
+- Licence: MIT. Upstream licence and notices are kept.
+- Open source: yes. This fork is public and fully open source.
+- What the system does: runs language models locally on CPUs, GPUs and edge boards.
+- What changed: README title, intro and badges; this notice. Flags, APIs and model formats are unchanged.
+- Buyer use case: EU buyers need local, private model inference without a cloud dependency.
